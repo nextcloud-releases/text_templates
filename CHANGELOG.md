@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 CHECK IF IT'S STILL WORKING FOR ALL SUPPORTED VERSIONS
 RIGHT NOW SMART PICKER IS NOT WORKING WITH TEXT IN VUE2
 
+## 2.0.0 - 2026-12-16
+
+### Breaking change
+- Support for NC<35 dropped @janepie
+
+### Added
+- Support for NC36 @janepie
+- audit logging @AndyScherzinger
+
+### Changed
+- updated dependencies @janepie
+
+
 ## 1.5.0 - 2026-07-23
 
 ### Added

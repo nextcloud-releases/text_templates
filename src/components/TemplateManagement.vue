@@ -69,6 +69,7 @@ import { loadState } from '@nextcloud/initial-state'
 import { generateOcsUrl, generateUrl } from '@nextcloud/router'
 import axios from '@nextcloud/axios'
 import { showSuccess, showError } from '@nextcloud/dialogs'
+import '@nextcloud/dialogs/style.css'
 import { getCurrentUser } from '@nextcloud/auth'
 
 export default {

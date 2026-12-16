@@ -31,6 +31,7 @@ import StickerPlusOutlineIcon from 'vue-material-design-icons/StickerPlusOutline
 import { generateOcsUrl } from '@nextcloud/router'
 import axios from '@nextcloud/axios'
 import { showSuccess, showError } from '@nextcloud/dialogs'
+import '@nextcloud/dialogs/style.css'
 
 export default {
 	name: 'AddTemplateModal',
