@@ -9,6 +9,7 @@ OC.L10N.register(
     "Template name" : "Txantiloi berria",
     "Template content" : "Txantiloien edukia",
     "Delete" : "Ezabatu",
+    "Add a template" : "Gehitu txantiloi bat",
     "Admin-defined templates" : "Administratzaileak definitutako txantiloiak",
     "Search templates" : "Bilatu txantiloiak",
     "Add templates" : "Gehitu txantiloiak"
