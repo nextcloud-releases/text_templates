@@ -13,6 +13,8 @@
 namespace OCA\TextTemplates\Controller;
 
 use Exception;
+use OCA\TextTemplates\AuditLog\AuditLogger;
+use OCA\TextTemplates\AuditLog\Operation;
 use OCA\TextTemplates\Db\TemplateMapper;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\DataResponse;
@@ -27,6 +29,7 @@ class TemplateController extends OCSController {
 		IRequest $request,
 		private TemplateMapper $templateMapper,
 		private ?string $userId,
+		private AuditLogger $auditLogger,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -117,6 +120,8 @@ class TemplateController extends OCSController {
 	public function addAdminTemplate(string $name, string $content): DataResponse {
 		try {
 			$template = $this->templateMapper->createTemplate(null, $name, $content);
+			$this->auditLogger->log(Operation::AdminTemplateCreated, 'Admin text template %s was created',
+				['templateId' => $template->getId()]);
 			return new DataResponse($template);
 		} catch (Exception|Throwable $e) {
 			return new DataResponse('', Http::STATUS_BAD_REQUEST);
@@ -132,6 +137,10 @@ class TemplateController extends OCSController {
 	public function editAdminTemplate(int $id, ?string $name = null, ?string $content = null): DataResponse {
 		try {
 			$template = $this->templateMapper->updateTemplate($id, null, $name, $content);
+			if ($template !== null) {
+				$this->auditLogger->log(Operation::AdminTemplateUpdated, 'Admin text template %s was updated',
+					['templateId' => $id]);
+			}
 			return new DataResponse($template);
 		} catch (Exception|Throwable $e) {
 			return new DataResponse('', Http::STATUS_BAD_REQUEST);
@@ -145,6 +154,10 @@ class TemplateController extends OCSController {
 	public function deleteAdminTemplate(int $id): DataResponse {
 		try {
 			$template = $this->templateMapper->deleteTemplate($id, null);
+			if ($template !== null) {
+				$this->auditLogger->log(Operation::AdminTemplateDeleted, 'Admin text template %s was deleted',
+					['templateId' => $id]);
+			}
 			return new DataResponse($template);
 		} catch (Exception|Throwable $e) {
 			return new DataResponse('', Http::STATUS_BAD_REQUEST);
