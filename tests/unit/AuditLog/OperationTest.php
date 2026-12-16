@@ -17,8 +17,8 @@ class OperationTest extends TestCase {
 	}
 
 	/**
- 	* @dataProvider dataOperations
- 	*/
+	 * @dataProvider dataOperations
+	 */
 	public function testOperationFormat(Operation $operation): void {
 		$this->assertMatchesRegularExpression('/^text_templates\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/', $operation->value);
 	}

@@ -155,7 +155,6 @@ class TemplateController extends OCSController {
 		try {
 			$template = $this->templateMapper->deleteTemplate($id, null);
 			if ($template !== null) {
-				$this->eventDispatcher->dispatchTyped(Operation::event(Operation::ADMIN_TEMPLATE_DELETED, 'Admin text template %s was deleted', ['templateId' => $id]));
 				$this->auditLogger->log(Operation::AdminTemplateDeleted, 'Admin text template %s was deleted',
 					['templateId' => $id]);
 			}
