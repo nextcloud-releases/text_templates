@@ -73,6 +73,7 @@ import NcButton from '@nextcloud/vue/components/NcButton'
 import axios from '@nextcloud/axios'
 import { generateOcsUrl, generateUrl } from '@nextcloud/router'
 import { showError } from '@nextcloud/dialogs'
+import '@nextcloud/dialogs/style.css'
 import AddTemplateModal from '../components/AddTemplateModal.vue'
 
 export default {
